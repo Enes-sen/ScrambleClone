@@ -4,22 +4,22 @@ using UnityEngine;
 
 public class InputManager : MonoBehaviour
 {
-    private static InputManager _instance;
+    public static InputManager _instance;
     public static InputManager Instance { get { return _instance; } }
     public Vector2 MoveDirection { get{ return GetMoveDirection(); } }
+    [Header("Input Bindings")]
+    [SerializeField] private KeyCode laserKey = KeyCode.X;
+    [SerializeField] private KeyCode rocketKey = KeyCode.Z;
     private void Awake()
     {
+        // Implementing the Singleton pattern to ensure only one instance of InputManager exists
         if (_instance != null && _instance != this)
-        {
             Destroy(this.gameObject);
-        }
         else
-        {
             _instance = this;
-        }
     }
-    private Vector2 GetMoveDirection()
-    {
-        return new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical")).normalized;
-    }
+    private Vector2 GetMoveDirection() =>new(Input.GetAxis(Consts.PlayerStrings.Horizontal), Input.GetAxis(Consts.PlayerStrings.Vertical));
+
+    public bool IsShootingLaser() => Input.GetKeyDown(laserKey);
+    public bool IsShootingRocket() => Input.GetKeyDown(rocketKey);
 }

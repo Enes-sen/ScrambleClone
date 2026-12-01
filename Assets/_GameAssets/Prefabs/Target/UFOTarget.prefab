@@ -28,6 +28,10 @@ PrefabInstance:
       propertyPath: m_WasSpriteAssigned
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 703882158181810653, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: f7b0ec054b2870d43a8c8ae4bb1f234b, type: 2}
     - target: {fileID: 3632871492119453367, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -147,3 +151,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f70f22767e75a3049b7ed7f4c4ee50a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _targetFieldsSO: {fileID: 0}
+  _speed: 0
