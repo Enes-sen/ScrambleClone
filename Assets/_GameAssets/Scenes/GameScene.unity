@@ -585,13 +585,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 4225551673094143080, guid: 055605a9123b38144acadc1dddb70a98, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4788723736450216762, guid: 055605a9123b38144acadc1dddb70a98, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4
+      value: -8.45
       objectReference: {fileID: 0}
     - target: {fileID: 4788723736450216762, guid: 055605a9123b38144acadc1dddb70a98, type: 3}
       propertyPath: m_LocalPosition.y
@@ -13015,6 +13011,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 011ed459a05270441bf7c4effa0fbcea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  laserKey: 120
+  rocketKey: 122
 --- !u!114 &1852996573
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13489,7 +13487,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2041428693
 Transform:
   m_ObjectHideFlags: 0
@@ -13559,7 +13557,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2056106324
 RectTransform:
   m_ObjectHideFlags: 0

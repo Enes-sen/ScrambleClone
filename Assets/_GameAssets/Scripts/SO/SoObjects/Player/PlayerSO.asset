@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _speed: 5
   _maxHealth: 3
+  _laserForce: 150
+  _missileForce: 75
   _playerSoundsSfx: []
