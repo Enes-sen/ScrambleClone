@@ -151,5 +151,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f70f22767e75a3049b7ed7f4c4ee50a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _targetFieldsSO: {fileID: 0}
-  _speed: 0
+  _targetFieldsSO: {fileID: 11400000, guid: 47b8fe46b0a79aa4ba5ca4c2376652c3, type: 2}
+  _animator: {fileID: 4040726126589001258}
+  _speed: 40
+--- !u!95 &4040726126589001258 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 703882158181810653, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
+  m_PrefabInstance: {fileID: 3591403098642563063}
+  m_PrefabAsset: {fileID: 0}

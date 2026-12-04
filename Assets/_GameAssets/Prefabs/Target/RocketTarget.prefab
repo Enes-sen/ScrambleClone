@@ -125,7 +125,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _targetFieldsSO: {fileID: 11400000, guid: ab5c8d1084b59cf41b0807069d66d9f5, type: 2}
-  _speed: 5
+  _animator: {fileID: 6571821138121107576}
+  _speed: 50
 --- !u!70 &4165888529381939173
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -161,3 +162,8 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.2, y: 0.4}
   m_Direction: 0
+--- !u!95 &6571821138121107576 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 703882158181810653, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
+  m_PrefabInstance: {fileID: 5978385115220617637}
+  m_PrefabAsset: {fileID: 0}

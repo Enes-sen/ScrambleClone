@@ -2,26 +2,74 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FlyTarget : MonoBehaviour,IMoveable,IDestroyable
+public class FlyTarget : MonoBehaviour,IMoveable,IDestroyable, ITargetable
 {
     [Header("Target Fields")]
     [SerializeField] private TargetFieldsSO _targetFieldsSO;
+    [SerializeField] private Animator _animator;
     [SerializeField] private float _speed;
+    private bool _islaunched;
+    private bool _canLaunch;
+    private int randomTime;
+    private Rigidbody2D _rb2D;
+    void Awake()
+    {
+        _rb2D = GetComponent<Rigidbody2D>();
+        randomTime = Random.Range(10, 60);
+        _islaunched = false;
+        _canLaunch = randomTime % 2 == 0? true : false;
+    }
     public void Destroy()
     {
-        //throw new System.NotImplementedException();
+        if (_islaunched && _targetFieldsSO.TargetType == TargetEnum.alienShipNormal)
+        {
+            float points = _targetFieldsSO.Points + 30f;
+            ScoreManager.Instance.UpdateScore((int)points);
+        }
+        else
+        {
+            ScoreManager.Instance.UpdateScore(_targetFieldsSO.Points);
+        }
+        switch (_targetFieldsSO.TargetType)
+            {
+                case TargetEnum.alienShipNormal:
+                    _animator.SetTrigger(Consts.TargetStrings.RocketDestroyed);
+                    break;
+                case TargetEnum.alienShipBig:
+                    _animator.SetTrigger(Consts.TargetStrings.BaseDestroyed);
+                    break;
+                case TargetEnum.Saucer:
+                    _animator.SetTrigger(Consts.TargetStrings.UFODestroyed);
+                    break;
+            }
+        Destroy(gameObject, 0.8f);
     }
 
     public void Move(Vector2 mDir)
     {
-        //throw new System.NotImplementedException();
-    }
-    void Start()
-    {
-        
+        if (_targetFieldsSO.TargetType != TargetEnum.Saucer)
+        {
+            _animator.SetTrigger(_targetFieldsSO.TargetType == TargetEnum.alienShipNormal ? Consts.TargetStrings.RocketLaunched 
+            : Consts.TargetStrings.BaseLaunched);
+        }
+        _rb2D.velocity = mDir * _speed * Time.deltaTime;
     }
     void Update()
     {
-        
+        if (Time.time > randomTime &&_canLaunch)
+        {
+            Move(Vector2.up);
+        }
+    }
+    void OnCollisionEnter2D(Collision2D other)
+    {
+        if(other.transform.TryGetComponent(out IPlayer player))
+        {
+            if (other.transform.TryGetComponent(out IDestroyable destroyable))
+            {
+                destroyable.Destroy();
+                Destroy();
+            }
+        }
     }
 }

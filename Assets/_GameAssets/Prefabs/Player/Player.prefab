@@ -52,6 +52,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _playerFields: {fileID: 11400000, guid: 6b73335787c2b1f4f945580e286d2474, type: 2}
+  _playerAnimationController: {fileID: 2913656012933670276}
 --- !u!114 &6137639899320233476
 MonoBehaviour:
   m_ObjectHideFlags: 0

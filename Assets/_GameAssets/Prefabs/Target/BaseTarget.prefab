@@ -99,6 +99,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 3611520907677432465}
   m_SourcePrefab: {fileID: 100100000, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
+--- !u!95 &7290082534099158644 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 703882158181810653, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
+  m_PrefabInstance: {fileID: 7849530502488459177}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7979397835048520773 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 167660588057332716, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
@@ -117,7 +122,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _targetFieldsSO: {fileID: 11400000, guid: d1d6550d20f0fe245b766964afe4868c, type: 2}
-  _speed: 3
+  _animator: {fileID: 7290082534099158644}
+  _speed: 30
 --- !u!70 &3611520907677432465
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

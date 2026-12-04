@@ -625,6 +625,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6137639899320233476, guid: 055605a9123b38144acadc1dddb70a98, type: 3}
+      propertyPath: _objectBuffer.x
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -965,7 +969,7 @@ Transform:
   m_GameObject: {fileID: 407672722}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11.68, y: -0.875, z: 0}
+  m_LocalPosition: {x: -11.68, y: -1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1520,7 +1524,7 @@ Transform:
   m_GameObject: {fileID: 613462270}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11.68, y: -0.875, z: 0}
+  m_LocalPosition: {x: -11.68, y: -1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9296,7 +9300,7 @@ Transform:
   m_GameObject: {fileID: 984199793}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11.68, y: -0.875, z: 0}
+  m_LocalPosition: {x: -11.68, y: -1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -10632,6 +10636,7 @@ GameObject:
   - component: {fileID: 1356820555}
   - component: {fileID: 1356820554}
   - component: {fileID: 1356820556}
+  - component: {fileID: 1356820557}
   m_Layer: 0
   m_Name: Envoirment
   m_TagString: Untagged
@@ -10648,7 +10653,7 @@ Transform:
   m_GameObject: {fileID: 1356820551}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.875, z: 0}
+  m_LocalPosition: {x: 0, y: -1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12217,6 +12222,18 @@ TilemapCollider2D:
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
+--- !u!114 &1356820557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1356820551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 058b3ba82f3292b4faf5c363fd686a0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1395138514
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12714,7 +12731,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1797003846}
   - component: {fileID: 1797003845}
-  - component: {fileID: 1797003847}
   m_Layer: 0
   m_Name: Envoirment
   m_TagString: Untagged
@@ -12755,18 +12771,6 @@ Transform:
   - {fileID: 984199794}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1797003847
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1797003844}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 058b3ba82f3292b4faf5c363fd686a0c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &1816804756
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13487,7 +13491,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2041428693
 Transform:
   m_ObjectHideFlags: 0
@@ -13557,7 +13561,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2056106324
 RectTransform:
   m_ObjectHideFlags: 0
@@ -13660,6 +13664,10 @@ MonoBehaviour:
   _fuelBar: {fileID: 1851162429}
   _scoreText: {fileID: 2140166933}
   _highScoreText: {fileID: 1237341067}
+  _livesImages:
+  - {fileID: 1287538806}
+  - {fileID: 1496840135}
+  - {fileID: 1294234457}
 --- !u!1001 &2062222456
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13747,7 +13755,7 @@ Transform:
   m_GameObject: {fileID: 2092525767}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11.68, y: -0.875, z: 0}
+  m_LocalPosition: {x: -11.68, y: -1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

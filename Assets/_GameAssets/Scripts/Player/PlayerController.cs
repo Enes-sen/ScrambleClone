@@ -1,24 +1,35 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class PlayerController : MonoBehaviour,IMoveable
+public class PlayerController : MonoBehaviour,IMoveable,IPlayer,IDestroyable
 {
     [SerializeField] private PlayerFieldsSO _playerFields;
     private ShootSystemController _shootSystem;
     private Rigidbody2D _rb2D;
-   
+    private int _playerHp;
+    private bool _isDied;
+    [SerializeField] private Animator _playerAnimationController;
+
+    public int PlayerHp => _playerHp;
+
+    public bool ISDied => _isDied;
+
     void Awake()
     {
         // Get the Rigidbody2D component attached to the player
         _rb2D = GetComponent<Rigidbody2D>();
         _shootSystem = GetComponent<ShootSystemController>();
+        _playerHp = _playerFields.MaxHealth;
+        _isDied = false;
     }
 
     // Update is called once per frame
     void Update()
     {
+        if(_isDied) return;
         // Calculate the movement direction based on input
         var dir = transform.right * InputManager.Instance.MoveDirection.x + transform.up * InputManager.Instance.MoveDirection.y;
         if(InputManager.Instance.MoveDirection != Vector2.zero)
@@ -42,5 +53,23 @@ public class PlayerController : MonoBehaviour,IMoveable
     {
         // Move the player using Rigidbody2D.MovePosition for smooth movement
         _rb2D.MovePosition(_rb2D.position + mDir * _playerFields.Speed * Time.fixedDeltaTime);
+    }
+
+    public void Destroy()
+    {
+        print($"Player Hp:"+ _playerHp.ToString());
+        if(_playerHp > 0)
+        {   
+            UiManager.Instance.UpdateLives(_playerHp);
+            _playerHp-=1;
+        }
+        else
+        {
+            _playerHp = 0;
+            _playerAnimationController.SetTrigger(Consts.PlayerStrings.PlayerDestroyed);
+            _isDied = true;
+            Destroy(gameObject, 0.8f);
+        }
+        
     }
 }

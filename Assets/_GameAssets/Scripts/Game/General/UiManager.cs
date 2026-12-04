@@ -11,6 +11,7 @@ public class UiManager : MonoBehaviour
     [SerializeField] Image _fuelBar;
     [SerializeField] Text _scoreText;
     [SerializeField] Text _highScoreText;
+    [SerializeField] Image[] _livesImages;
     void Awake()
     {
         // Singleton pattern to ensure only one instance of UiManager exists
@@ -57,6 +58,14 @@ public class UiManager : MonoBehaviour
         if (_fuelBar.fillAmount > 0)
         {
             _fuelBar.fillAmount -= (amount*Time.deltaTime)/100;
+        }
+    }
+    public void UpdateLives(int live)
+    {
+        // Update the lives UI elements based on the current number of lives
+        if(live >0)
+        {
+            _livesImages[live-1].gameObject.SetActive(false);
         }
     }
 }

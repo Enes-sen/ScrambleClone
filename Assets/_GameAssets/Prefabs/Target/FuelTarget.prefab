@@ -28,6 +28,10 @@ PrefabInstance:
       propertyPath: m_WasSpriteAssigned
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 703882158181810653, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 9950c328a627dec4a942233ec97ce318, type: 2}
     - target: {fileID: 3632871492119453367, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.75
@@ -99,6 +103,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 6437831815755400100}
   m_SourcePrefab: {fileID: 100100000, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
+--- !u!95 &574256735591252369 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 703882158181810653, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
+  m_PrefabInstance: {fileID: 1025864563731677260}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &896000856147544992 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 167660588057332716, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
@@ -117,6 +126,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _targetFieldsSO: {fileID: 11400000, guid: 261c7262f86dce845a2b03288ed68289, type: 2}
+  _animator: {fileID: 574256735591252369}
 --- !u!60 &6437831815755400100
 PolygonCollider2D:
   m_ObjectHideFlags: 0
