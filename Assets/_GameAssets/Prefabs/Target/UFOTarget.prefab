@@ -157,7 +157,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _targetFieldsSO: {fileID: 11400000, guid: 47b8fe46b0a79aa4ba5ca4c2376652c3, type: 2}
   _animator: {fileID: 4040726126589001258}
-  _speed: 40
+  _speed: 80
 --- !u!95 &4040726126589001258 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 703882158181810653, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}

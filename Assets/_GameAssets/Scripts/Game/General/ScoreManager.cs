@@ -9,7 +9,6 @@ public class ScoreManager : MonoBehaviour
     private int _score;
     private int _highScore;
     public static event Action<int,int> OnScoreChanged;
-    [SerializeField] AudioClip _startSound;
     void Awake()
     {
         if (Instance == null)
@@ -19,8 +18,7 @@ public class ScoreManager : MonoBehaviour
     }
     void Start()
     {
-        SfxManager.Instance.Playsfx(_startSound,transform.position);
-        _highScore = PlayerPrefs.GetInt(Consts.GameStrings.HighScore, 0);
+        _highScore = (int)PlayerPrefs.GetFloat(Consts.GameStrings.HighScore, 0f);
         _score = 0;
         StartCoroutine(UpdateScoreRoutine());
     }
@@ -40,8 +38,8 @@ public class ScoreManager : MonoBehaviour
         if (_score > _highScore)
         {
             _highScore = _score;
-            PlayerPrefs.SetInt(Consts.GameStrings.HighScore, _highScore);
+            PlayerPrefs.SetFloat(Consts.GameStrings.HighScore, _highScore);
         }
-        OnScoreChanged?.Invoke(_score, _highScore);
+        OnScoreChanged?.Invoke(_score,_highScore);
     }
 }

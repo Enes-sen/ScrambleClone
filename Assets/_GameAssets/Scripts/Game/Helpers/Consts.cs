@@ -2,8 +2,8 @@ public static class Consts
 {
     public readonly struct SceneNames
     {
-        public const string GameScene ="Game";
-        public const string MenuScene="Menu";
+        public const string GameScene ="GameScene";
+        public const string MenuScene="MenuScene";
     }
     public readonly struct GameStrings
     {

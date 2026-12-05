@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour,IMoveable,IPlayer,IDestroyable
@@ -30,9 +31,10 @@ public class PlayerController : MonoBehaviour,IMoveable,IPlayer,IDestroyable
     // Update is called once per frame
     void Update()
     {
-        if(_isDied) return;
-        // Calculate the movement direction based on input
         var dir = transform.right * InputManager.Instance.MoveDirection.x + transform.up * InputManager.Instance.MoveDirection.y;
+        _rb2D.gravityScale = UiManager.Instance.GetFuelAmount >0.0f?0f:1f;
+        if(_isDied|| UiManager.Instance.GetFuelAmount <=0.0f) return;
+        // Calculate the movement direction based on input
         if(InputManager.Instance.MoveDirection != Vector2.zero)
         {
             Move(dir);
@@ -72,8 +74,14 @@ public class PlayerController : MonoBehaviour,IMoveable,IPlayer,IDestroyable
             _playerAnimationController.SetTrigger(Consts.PlayerStrings.PlayerDestroyed);
             _isDied = true;
             SfxManager.Instance.Playsfx(_playerFields.PlayerSoundsSfx[0],transform.position);
-            Destroy(gameObject, 0.8f);
+            StartCoroutine(PlayAndDie(0.8f));
         }
         
+    }
+
+    private IEnumerator PlayAndDie(float time)
+    {
+        yield return new WaitForSeconds(time);
+        SceneManager.LoadScene(Consts.SceneNames.MenuScene);
     }
 }

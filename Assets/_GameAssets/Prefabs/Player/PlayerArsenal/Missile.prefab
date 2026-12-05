@@ -217,4 +217,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   destroyDelay: 0.8
   _isMissile: 1
+  _explodeSfx: {fileID: 8300000, guid: 2cde3423b52289c45b77a0fd9e505b4d, type: 3}
   _animator: {fileID: 8059309209594030880}

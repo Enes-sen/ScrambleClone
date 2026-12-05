@@ -6,11 +6,13 @@ public class Arsenal : MonoBehaviour, IDestroyable
 {
     [SerializeField] private float destroyDelay = 0.8f;
     [SerializeField] private bool _isMissile;
+    [SerializeField] private AudioClip _explodeSfx;
     [SerializeField] private Animator _animator;
     public void Destroy()
     {
         if(_isMissile)
         {
+            SfxManager.Instance.Playsfx(_explodeSfx,transform.position);
             _animator.SetTrigger(Consts.PlayerStrings.MissileDestroyed);
         }
         Destroy(gameObject, _isMissile ? destroyDelay : 0f);
