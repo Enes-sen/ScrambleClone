@@ -9,6 +9,7 @@ public class ScoreManager : MonoBehaviour
     private int _score;
     private int _highScore;
     public static event Action<int,int> OnScoreChanged;
+    [SerializeField] AudioClip _startSound;
     void Awake()
     {
         if (Instance == null)
@@ -18,6 +19,7 @@ public class ScoreManager : MonoBehaviour
     }
     void Start()
     {
+        SfxManager.Instance.Playsfx(_startSound,transform.position);
         _highScore = PlayerPrefs.GetInt(Consts.GameStrings.HighScore, 0);
         _score = 0;
         StartCoroutine(UpdateScoreRoutine());

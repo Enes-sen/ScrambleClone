@@ -73,6 +73,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4072660435980826485, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
+      propertyPath: m_BodyType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4072660435980826485, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
       propertyPath: m_AngularDrag
       value: 0
       objectReference: {fileID: 0}

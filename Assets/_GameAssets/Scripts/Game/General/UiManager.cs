@@ -12,6 +12,7 @@ public class UiManager : MonoBehaviour
     [SerializeField] Text _scoreText;
     [SerializeField] Text _highScoreText;
     [SerializeField] Image[] _livesImages;
+    [SerializeField] private PlayerController _playerController;
     void Awake()
     {
         // Singleton pattern to ensure only one instance of UiManager exists
@@ -22,6 +23,7 @@ public class UiManager : MonoBehaviour
     }
     void OnEnable()
     {
+        
         // Subscribe to the OnScoreChanged event from ScoreManager
         ScoreManager.OnScoreChanged += UpdateScoreUI;
     }
@@ -33,6 +35,12 @@ public class UiManager : MonoBehaviour
 
     private void UpdateScoreUI(int score, int highScore)
     {
+        if(_playerController.IsDied) 
+        {
+            PlayerPrefs.SetFloat(Consts.GameStrings.HighScore,0f); 
+            return;
+        }
+        
         // Update the score and high score UI elements with the latest values
         _scoreText.text = score.ToString();
         _highScoreText.text = highScore.ToString();
@@ -40,6 +48,7 @@ public class UiManager : MonoBehaviour
 
     private void Update()
     {
+        if(_playerController.IsDied) return;
         // Check the player's movement direction and update the UI accordingly
         if (InputManager.Instance.MoveDirection != Vector2.zero)
         {
@@ -63,9 +72,7 @@ public class UiManager : MonoBehaviour
     public void UpdateLives(int live)
     {
         // Update the lives UI elements based on the current number of lives
-        if(live >0)
-        {
-            _livesImages[live-1].gameObject.SetActive(false);
-        }
+        _livesImages[live-1].gameObject.SetActive(false);
     }
+    public void ResetFuel() => _fuelBar.fillAmount = 1f;
 }

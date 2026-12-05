@@ -528,7 +528,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 299.188, y: -80}
+  m_AnchoredPosition: {x: 299.188, y: -110}
   m_SizeDelta: {x: 229.331, y: 60}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &223387381
@@ -587,7 +587,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4788723736450216762, guid: 055605a9123b38144acadc1dddb70a98, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.45
+      value: -5.92
       objectReference: {fileID: 0}
     - target: {fileID: 4788723736450216762, guid: 055605a9123b38144acadc1dddb70a98, type: 3}
       propertyPath: m_LocalPosition.y
@@ -627,7 +627,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6137639899320233476, guid: 055605a9123b38144acadc1dddb70a98, type: 3}
       propertyPath: _objectBuffer.x
-      value: 1
+      value: 15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1114,6 +1114,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6961985348039178002, guid: b4dcb385862397a4a9953210aacc6b65, type: 3}
   m_PrefabInstance: {fileID: 451769817}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &480820468 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5566906290112465978, guid: 055605a9123b38144acadc1dddb70a98, type: 3}
+  m_PrefabInstance: {fileID: 230991027}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12193cbbece4a7742961f61403d4c023, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &489606024
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1339,7 +1350,7 @@ Camera:
   far clip plane: 1500
   field of view: 34
   orthographic: 1
-  orthographic size: 6
+  orthographic size: 5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -12945,7 +12956,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.47058824}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -12981,6 +12992,7 @@ GameObject:
   - component: {fileID: 1852996571}
   - component: {fileID: 1852996572}
   - component: {fileID: 1852996573}
+  - component: {fileID: 1852996574}
   m_Layer: 0
   m_Name: GameScripts
   m_TagString: Untagged
@@ -13016,6 +13028,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   laserKey: 120
+  laserKeyAlt: 32
   rocketKey: 122
 --- !u!114 &1852996573
 MonoBehaviour:
@@ -13027,6 +13040,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 610b6c5fd5c9134499aadd9012b03285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _startSound: {fileID: 8300000, guid: 5ae6673502d6a244fa02c4f22c7da74b, type: 3}
+--- !u!114 &1852996574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852996570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa3e03cfbc49c4a41b285d508f3802f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1884981774
@@ -13064,7 +13090,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 241.31516, y: -80}
+  m_AnchoredPosition: {x: 241.31516, y: -110}
   m_SizeDelta: {x: -612.63, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1884981776
@@ -13080,7 +13106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.003921569, b: 0.97647065, a: 1}
+  m_Color: {r: 0, g: 0.003921569, b: 0.97647065, a: 0.47058824}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -13665,9 +13691,10 @@ MonoBehaviour:
   _scoreText: {fileID: 2140166933}
   _highScoreText: {fileID: 1237341067}
   _livesImages:
-  - {fileID: 1287538806}
-  - {fileID: 1496840135}
   - {fileID: 1294234457}
+  - {fileID: 1496840135}
+  - {fileID: 1287538806}
+  _playerController: {fileID: 480820468}
 --- !u!1001 &2062222456
 PrefabInstance:
   m_ObjectHideFlags: 0

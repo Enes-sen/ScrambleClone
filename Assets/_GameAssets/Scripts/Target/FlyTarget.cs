@@ -42,6 +42,7 @@ public class FlyTarget : MonoBehaviour,IMoveable,IDestroyable, ITargetable
                     _animator.SetTrigger(Consts.TargetStrings.UFODestroyed);
                     break;
             }
+        SfxManager.Instance.Playsfx(_targetFieldsSO.SfxClips[0],transform.position);
         Destroy(gameObject, 0.8f);
     }
 

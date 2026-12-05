@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour,IMoveable,IPlayer,IDestroyable
     private Rigidbody2D _rb2D;
     private int _playerHp;
     private bool _isDied;
+    public bool IsDied => _isDied;
     [SerializeField] private Animator _playerAnimationController;
 
     public int PlayerHp => _playerHp;
@@ -42,10 +43,12 @@ public class PlayerController : MonoBehaviour,IMoveable,IPlayer,IDestroyable
         }
         if (InputManager.Instance.IsShootingLaser())
         {
+            SfxManager.Instance.Playsfx(_playerFields.PlayerSoundsSfx[2],transform.position);
             _shootSystem.Shoot(ShootType.Laser, Vector2.right, _playerFields.LaserForce*Time.deltaTime);
         }
         if (InputManager.Instance.IsShootingRocket())
         {
+            SfxManager.Instance.Playsfx(_playerFields.PlayerSoundsSfx[1],transform.position);
             _shootSystem.Shoot(ShootType.Missile, Vector2.right, _playerFields.MissileForce*Time.deltaTime);
         }
     }
@@ -57,17 +60,18 @@ public class PlayerController : MonoBehaviour,IMoveable,IPlayer,IDestroyable
 
     public void Destroy()
     {
-        print($"Player Hp:"+ _playerHp.ToString());
         if(_playerHp > 0)
         {   
             UiManager.Instance.UpdateLives(_playerHp);
             _playerHp-=1;
+            SfxManager.Instance.Playsfx(_playerFields.PlayerSoundsSfx[0],transform.position);
         }
         else
         {
             _playerHp = 0;
             _playerAnimationController.SetTrigger(Consts.PlayerStrings.PlayerDestroyed);
             _isDied = true;
+            SfxManager.Instance.Playsfx(_playerFields.PlayerSoundsSfx[0],transform.position);
             Destroy(gameObject, 0.8f);
         }
         

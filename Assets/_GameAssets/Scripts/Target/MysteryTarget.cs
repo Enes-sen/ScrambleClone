@@ -23,6 +23,7 @@ public class MysteryTarget : MonoBehaviour,IDestroyable, ITargetable
         _targetText.text = score.ToString();
         ScoreManager.Instance.UpdateScore(score);
         _animator.SetTrigger(Consts.TargetStrings.MysteryDestroyed);
+        SfxManager.Instance.Playsfx(_targetFieldsSO.SfxClips[0],transform.position);
         Destroy(gameObject, 0.1f);
     }
     void OnCollisionEnter2D(Collision2D other)

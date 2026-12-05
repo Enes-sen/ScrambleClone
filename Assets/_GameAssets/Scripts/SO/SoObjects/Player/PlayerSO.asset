@@ -16,4 +16,7 @@ MonoBehaviour:
   _maxHealth: 3
   _laserForce: 150
   _missileForce: 75
-  _playerSoundsSfx: []
+  _playerSoundsSfx:
+  - {fileID: 8300000, guid: 2cde3423b52289c45b77a0fd9e505b4d, type: 3}
+  - {fileID: 8300000, guid: dbe840cacd7ae8441880d2179ab2f8a4, type: 3}
+  - {fileID: 8300000, guid: 34f4b1ccecc6b464f9bd4947ee74e60d, type: 3}

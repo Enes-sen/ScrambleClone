@@ -117,6 +117,10 @@ PrefabInstance:
       propertyPath: m_WasSpriteAssigned
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 703882158181810653, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 25098e4e6cddecb458b4500820ab0962, type: 2}
     - target: {fileID: 3632871492119453367, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.2

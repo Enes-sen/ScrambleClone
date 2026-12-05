@@ -11,6 +11,8 @@ public class fuelTarget : MonoBehaviour,IDestroyable, ITargetable
     public void Destroy()
     {
         ScoreManager.Instance.UpdateScore(_targetFieldsSO.Points);
+        UiManager.Instance.ResetFuel();
+        SfxManager.Instance.Playsfx(_targetFieldsSO.SfxClips[0],transform.position);
         _animator.SetTrigger(Consts.TargetStrings.FuelDestroyed);
         Destroy(gameObject, 0.8f);
     }

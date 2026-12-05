@@ -1,13 +1,20 @@
 public static class Consts
 {
+    public readonly struct SceneNames
+    {
+        public const string GameScene ="Game";
+        public const string MenuScene="Menu";
+    }
     public readonly struct GameStrings
     {
         public const string MainCamera = "MainCamera";
         public const string HighScore = "HighScore";
     }
+
     public readonly struct PlayerStrings
     {
         public const string PlayerDestroyed = "PlayerDestroyed";
+        public const string MissileDestroyed = "MissileDestroyed";
         public const string Horizontal = "Horizontal";
         public const string Vertical = "Vertical";
     }

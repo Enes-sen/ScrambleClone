@@ -9,6 +9,7 @@ public class InputManager : MonoBehaviour
     public Vector2 MoveDirection { get{ return GetMoveDirection(); } }
     [Header("Input Bindings")]
     [SerializeField] private KeyCode laserKey = KeyCode.X;
+    [SerializeField] private KeyCode laserKeyAlt = KeyCode.Space;
     [SerializeField] private KeyCode rocketKey = KeyCode.Z;
     private void Awake()
     {
@@ -20,6 +21,6 @@ public class InputManager : MonoBehaviour
     }
     private Vector2 GetMoveDirection() =>new(Input.GetAxis(Consts.PlayerStrings.Horizontal), Input.GetAxis(Consts.PlayerStrings.Vertical));
 
-    public bool IsShootingLaser() => Input.GetKeyDown(laserKey);
+    public bool IsShootingLaser() => Input.GetKeyDown(laserKey) || Input.GetKeyDown(laserKeyAlt);
     public bool IsShootingRocket() => Input.GetKeyDown(rocketKey);
 }

@@ -13,4 +13,6 @@ MonoBehaviour:
   m_Name: BaseTarget
   m_EditorClassIdentifier: 
   _points: 800
+  _sfxClips:
+  - {fileID: 8300000, guid: 5f696e4f462f86d47b328782af0d0405, type: 3}
   _targetType: 4
