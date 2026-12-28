@@ -5,6 +5,10 @@ using UnityEngine.SceneManagement;
 
 public class OnFinishedCheck : MonoBehaviour
 {
+    void Start()
+    {
+        
+    }
     [SerializeField] private GameObject winT;
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -16,7 +20,7 @@ public class OnFinishedCheck : MonoBehaviour
     private IEnumerator Final()
     {
         winT.SetActive(true);
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(1f);
         SceneManager.LoadScene(Consts.SceneNames.MenuScene);
     }
 }

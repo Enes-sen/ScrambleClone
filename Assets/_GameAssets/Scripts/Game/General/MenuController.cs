@@ -36,7 +36,7 @@ public class MenuController : MonoBehaviour
         yield return new WaitForSeconds(time);
         Table.SetActive(false);
         _src.PlayOneShot(_startClip);
-        yield return new WaitForSeconds(time);
+        yield return new WaitForSeconds(time*1.3f);
         PlayerOne.gameObject.SetActive(true);
         yield return new WaitForSeconds(time);
         SceneManager.LoadScene(Consts.SceneNames.GameScene);

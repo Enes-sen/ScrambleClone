@@ -74,7 +74,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4072660435980826485, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
       propertyPath: m_BodyType
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4072660435980826485, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
       propertyPath: m_AngularDrag
@@ -86,7 +86,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4072660435980826485, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
       propertyPath: m_GravityScale
-      value: 0
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 4072660435980826485, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
       propertyPath: m_CollisionDetection
@@ -157,7 +157,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _targetFieldsSO: {fileID: 11400000, guid: 47b8fe46b0a79aa4ba5ca4c2376652c3, type: 2}
   _animator: {fileID: 4040726126589001258}
-  _speed: 80
+  _speed: 20
 --- !u!95 &4040726126589001258 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 703882158181810653, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}

@@ -82,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4072660435980826485, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
       propertyPath: m_GravityScale
-      value: 0
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 4072660435980826485, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
       propertyPath: m_CollisionDetection
@@ -123,7 +123,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _targetFieldsSO: {fileID: 11400000, guid: d1d6550d20f0fe245b766964afe4868c, type: 2}
   _animator: {fileID: 7290082534099158644}
-  _speed: 30
+  _speed: 8
 --- !u!70 &3611520907677432465
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

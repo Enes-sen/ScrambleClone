@@ -10,14 +10,14 @@ public class FlyTarget : MonoBehaviour,IMoveable,IDestroyable, ITargetable
     [SerializeField] private float _speed;
     private bool _islaunched;
     private bool _canLaunch;
-    private int randomTime;
+    private float randomTime;
     private Rigidbody2D _rb2D;
     void Awake()
     {
         _rb2D = GetComponent<Rigidbody2D>();
-        randomTime = Random.Range(10, 60);
+        randomTime = (float)Random.Range(10, 30);
         _islaunched = false;
-        _canLaunch = randomTime % 2 == 0? true : false;
+        _canLaunch = randomTime % 2 == 0f? true : false;
     }
     public void Destroy()
     {
@@ -33,6 +33,7 @@ public class FlyTarget : MonoBehaviour,IMoveable,IDestroyable, ITargetable
         switch (_targetFieldsSO.TargetType)
             {
                 case TargetEnum.alienShipNormal:
+                case TargetEnum.None:
                     _animator.SetTrigger(Consts.TargetStrings.RocketDestroyed);
                     break;
                 case TargetEnum.alienShipBig:
@@ -48,16 +49,17 @@ public class FlyTarget : MonoBehaviour,IMoveable,IDestroyable, ITargetable
 
     public void Move(Vector2 mDir)
     {
-        if (_targetFieldsSO.TargetType != TargetEnum.Saucer)
+        if (_targetFieldsSO.TargetType != TargetEnum.Saucer && !_islaunched)
         {
             _animator.SetTrigger(_targetFieldsSO.TargetType == TargetEnum.alienShipNormal ? Consts.TargetStrings.RocketLaunched 
             : Consts.TargetStrings.BaseLaunched);
         }
-        _rb2D.velocity = mDir * _speed * Time.deltaTime;
+        _islaunched = true;
+        _rb2D.AddForce(_speed * Time.deltaTime * mDir,ForceMode2D.Force);
     }
     void Update()
     {
-        if (Time.time > randomTime &&_canLaunch)
+        if (Time.time > randomTime)
         {
             Move(Vector2.up);
         }

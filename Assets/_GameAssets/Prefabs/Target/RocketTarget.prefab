@@ -82,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4072660435980826485, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
       propertyPath: m_BodyType
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4072660435980826485, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
       propertyPath: m_AngularDrag
@@ -94,7 +94,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4072660435980826485, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
       propertyPath: m_GravityScale
-      value: 0
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 4072660435980826485, guid: a92aff55c29ce1842b4b1f4f51685ba2, type: 3}
       propertyPath: m_CollisionDetection
@@ -130,7 +130,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _targetFieldsSO: {fileID: 11400000, guid: ab5c8d1084b59cf41b0807069d66d9f5, type: 2}
   _animator: {fileID: 6571821138121107576}
-  _speed: 50
+  _speed: 30
 --- !u!70 &4165888529381939173
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
